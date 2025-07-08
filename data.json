@@ -2,6 +2,16 @@
     {
         "text": "i feel sad",
         "mood": "Sad",
+        "quote": "An ounce of performance is worth pounds of promises. \u2014 Mae West",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "f27e6f64-cf3a-436a-bc39-0546fa71b4b1"
+    },
+    {
+        "text": "i feel sad",
+        "mood": "Sad",
         "quote": "We must embrace pain and burn it as fuel for our journey. \u2014 Kenji Miyazawa",
         "media": {
             "spotify": "https://open.spotify.com/search/sadness%20music",
