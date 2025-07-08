@@ -1,45 +1,165 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background-color: #f4f4f4;
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(to right, #fdf6f6, #f4f9fd);
+  color: #333;
 }
 
 .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
 h1 {
-    text-align: center;
-    color: #2c3e50;
-    margin-bottom: 30px;
+  font-weight: 600;
+  font-size: 2rem;
+  color: #5054a2;
+  margin-bottom: 5px;
+  text-align: center;
 }
 
-#content {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+.tagline {
+  font-size: 1rem;
+  text-align: center;
+  color: #888;
+  margin-bottom: 25px;
 }
 
-.echo-item {
-    padding: 15px;
-    margin: 10px 0;
-    background: #ecf0f1;
-    border-radius: 5px;
-    border-left: 4px solid #3498db;
+form textarea {
+  display: block;
+  width: 95%;
+  margin: 0 auto;
+  height: 120px;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.echo-item h3 {
-    color: #2c3e50;
-    margin-bottom: 10px;
+
+form button {
+  background: #6c63ff;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  margin-top: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
+
+
+form button:hover {
+  background: #5a52e8;
+}
+
+.wall {
+  margin-top: 40px;
+}
+
+.post {
+  background: #fefefe;
+  border-left: 6px solid #6c63ff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  margin-top: 20px;
+}
+
+.quote {
+  margin-top: 14px;
+  font-style: italic;
+  color: #666;
+}
+
+.back-button {
+  display: block;
+  margin-bottom: 25px;
+  color: #6c63ff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+}
+
+.media-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.media-card {
+  background: #f8f8ff;
+  padding: 16px;
+  border-radius: 14px;
+  width: 260px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.media-card:hover {
+  transform: scale(1.03);
+}
+
+.media-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.media-card a {
+  text-decoration: none;
+  color: #5a52e8;
+  font-weight: bold;
+}
+
+.media-card.spotify {
+  border-left: 5px solid #1DB954;
+}
+
+.media-card.youtube {
+  border-left: 5px solid #FF0000;
+}
+
+.games-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.game-card {
+  flex: 1 1 calc(30% - 20px);
+  background: #fdfdfd;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.game-card:hover {
+  transform: scale(1.03);
+}
+
+.game-img {
+  max-width: 60px;
+  margin-bottom: 10px;
+}
+

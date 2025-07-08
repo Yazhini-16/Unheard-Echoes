@@ -1,19 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unheard Echoes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Unheard: Echoes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+
+  <body>
     <div class="container">
-        <h1>Unheard Echoes</h1>
-        <div id="content">
-            <p>Loading content...</p>
-        </div>
+      <h1>Unheard: Echoes</h1>
+      <p class="tagline">Write what you feel — we echo it softly.</p>
+
+      <a href="/activities" class="back-button">💫 Feeling stuck? Try something soothing</a>
+
+      <form method="POST">
+        <textarea name="message" placeholder="Write your feelings here..." required></textarea>
+        <button type="submit">Release</button>
+      </form>
+
+      <hr style="margin: 30px 0; border: none; border-top: 1px solid #ccc;">
+
+      <div class="wall">
+        {% if post %}
+          <h3>Your Reflection</h3>
+          <div class="post">
+            <div class="mood">🧠 Mood: {{ post.mood }}</div>
+            <p class="entry">📝 {{ post.text }}</p>
+            <div class="quote-box">“{{ post.quote }}”</div>
+
+            {% if post.media and (post.media.spotify or post.media.youtube) %}
+              <div class="media-suggestions">
+                {% if post.media.spotify %}
+                  <div class="media-card spotify">
+                    <p class="media-title">🎵 Recommended Playlist for You</p>
+                    <a href="{{ post.media.spotify }}" target="_blank">Explore on Spotify →</a>
+                  </div>
+                {% endif %}
+                {% if post.media.youtube %}
+                  <div class="media-card youtube">
+                    <p class="media-title">▶️ Uplifting Video Just for You</p>
+                    <a href="{{ post.media.youtube }}" target="_blank">Watch on YouTube →</a>
+                  </div>
+                {% endif %}
+
+                <div class="games-link" style="margin-top: 20px;">
+                  <p style="font-weight: bold;">🧘‍♀️ Want to relax deeper?</p>
+                  <a href="/games" style="background: #7E57C2; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none; display: inline-block;">
+                    🎮 Try Mood Games
+                  </a>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <p style="color: gray;">No reflections yet. Share your first thought above.</p>
+        {% endif %}
+      </div>
     </div>
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-</body>
+  </body>
 </html>

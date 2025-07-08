@@ -1,18 +1,192 @@
-
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, request, redirect, session
+from textblob import TextBlob
 import json
+import os
+import requests
+import uuid
+import random
 
 app = Flask(__name__)
+app.secret_key = str(uuid.uuid4())
 
-@app.route('/')
+DATA_FILE = 'data.json'
+
+
+def load_posts():
+    if not os.path.exists(DATA_FILE):
+        return []
+    with open(DATA_FILE, 'r') as f:
+        return json.load(f)
+
+
+def save_post(entry):
+    posts = load_posts()
+    posts.insert(0, entry)
+    with open(DATA_FILE, 'w') as f:
+        json.dump(posts, f, indent=4)
+
+
+def analyze_mood(text):
+    from textblob import TextBlob
+
+    text = text.lower()
+    blob = TextBlob(text)
+    polarity = blob.sentiment.polarity
+
+    # Keyword-based tags (feel free to expand)
+    mood_keywords = {
+        "sad": [
+            "sad", "lonely", "cry", "depressed", "upset", "blue", "empty",
+            "abandoned", "worthless"
+        ],
+        "angry":
+        ["angry", "mad", "furious", "rage", "annoyed", "hate", "explode"],
+        "anxious": [
+            "anxious", "worried", "nervous", "panic", "stress", "overwhelmed",
+            "fear"
+        ],
+        "romantic": [
+            "love", "crush", "romantic", "heart", "date", "miss", "affection",
+            "valentine"
+        ],
+        "calm": [
+            "peaceful", "calm", "serene", "content", "relaxed", "still",
+            "gentle", "quiet"
+        ],
+        "grief":
+        ["grief", "loss", "death", "miss", "funeral", "gone", "mourning"],
+        "happy": [
+            "happy", "joy", "excited", "grateful", "laugh", "sunshine",
+            "cheerful", "smile"
+        ],
+        "existential": [
+            "lost", "meaning", "confused", "what's the point",
+            "nothing matters", "empty"
+        ],
+        "tired": [
+            "tired", "exhausted", "drained", "fatigued", "sleepy", "burnout",
+            "lazy"
+        ],
+        "stressed": [
+            "stressed", "pressure", "tense", "deadline", "burning out",
+            "overload"
+        ]
+    }
+
+    # First, check for keyword matches
+    for mood, keywords in mood_keywords.items():
+        if any(word in text for word in keywords):
+            return mood.capitalize()
+
+    # Fallback to polarity-based classification
+    if polarity >= 0.5:
+        return "Happy"
+    elif 0.2 <= polarity < 0.5:
+        return "Hopeful"
+    elif -0.2 <= polarity < 0.2:
+        return "Numb"
+    elif -0.5 < polarity < -0.2:
+        return "Anxious"
+    else:
+        return "Sad"
+
+
+def get_comfort_quote(mood):
+    try:
+        print(f"\n📤 Getting quote from ZenQuotes API...")
+
+        response = requests.get("https://zenquotes.io/api/random")
+        print(f"🔁 Status: {response.status_code}")
+
+        if response.status_code == 200:
+            result = response.json()
+            quote = result[0]['q'] + " — " + result[0]['a']
+            print(f"✅ AI Quote: {quote}")
+            return quote
+
+    except Exception as e:
+        print("❌ Error fetching quote:", e)
+
+    return "🧠 Even when tech fails, your emotions are valid. Try again soon."
+
+
+def get_media_links_from_ai(user_message):
+    try:
+        HF_API_KEY = os.getenv('HF_API_KEY')
+        if not HF_API_KEY:
+            print("❌ Hugging Face API key missing.")
+            return {"spotify": "", "youtube": ""}
+
+        api_url = "https://api-inference.huggingface.co/models/j-hartmann/emotion-english-distilroberta-base"
+
+        response = requests.post(
+            api_url,
+            headers={"Authorization": f"Bearer {HF_API_KEY}"},
+            json={"inputs": user_message})
+
+        if response.status_code == 200:
+            result = response.json()
+            # Choose emotion with highest score
+            top_emotion = sorted(result[0],
+                                 key=lambda x: x['score'],
+                                 reverse=True)[0]['label']
+            print("🧠 Emotion Label:", top_emotion)
+
+            spotify = f"https://open.spotify.com/search/{top_emotion}%20music"
+            youtube = f"https://www.youtube.com/results?search_query={top_emotion}+music+playlist"
+
+            return {"spotify": spotify, "youtube": youtube}
+
+        print("❌ AI keyword generation failed:", response.text)
+    except Exception as e:
+        print("❌ Error in media keyword generation:", e)
+
+    return {"spotify": "", "youtube": ""}
+
+
+@app.route('/', methods=['GET', 'POST'])
 def index():
-    return render_template('index.html')
+    if 'user_id' not in session:
+        session['user_id'] = str(uuid.uuid4())
 
-@app.route('/api/data')
-def get_data():
-    with open('data.json', 'r') as f:
-        data = json.load(f)
-    return jsonify(data)
+    if request.method == 'POST':
+        message = request.form['message']
+        mood = analyze_mood(message)
+        quote = get_comfort_quote(mood)
+        media = get_media_links_from_ai(message)
+
+        entry = {
+            'text': message,
+            'mood': mood,
+            'quote': quote,
+            'media': media,
+            'user_id': session['user_id']
+        }
+
+        save_post(entry)
+        return redirect('/')
+
+    posts = load_posts()
+    latest_post = posts[0] if posts else None
+    return render_template('index.html', post=latest_post)
+
+
+@app.route('/activities')
+def activities():
+    return render_template('activities.html')
+
+
+
+@app.route("/games")
+def games():
+    posts = load_posts()
+    latest_post = posts[0] if posts else None
+    mood = latest_post['mood'] if latest_post else "Numb"
+
+    selected_games = MOOD_BASED_GAMES.get(mood, [])
+    return render_template("games.html", mood=mood, games=selected_games)
+
+
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(debug=True)

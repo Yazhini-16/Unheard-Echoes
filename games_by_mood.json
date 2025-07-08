@@ -1,0 +1,56 @@
+@app.route('/games')
+def games():
+    posts = load_posts()
+    latest_post = posts[0] if posts else None
+    mood = latest_post['mood'] if latest_post else "Numb"
+
+    # Mood-based game lists (10 games each — update the links later)
+    mood_game_map = {
+        "Sad": [
+            {"title": "Hungry ocean", "desc": "Eat your fish, peacefully.", "img": "/static/images/pond.jpg", "link": "https://www.crazygames.com/game/hungry-ocean-eat-feed-and-grow-fish"},
+            {"title": "Rainy Relax", "desc": "Watch calming rain fall and sounds", "img": "/static/images/puzzle.jpg", "link": "https://pluvior.com/"},
+            
+        ],
+        "Angry": [
+            {"title": "Smash Cubes", "desc": "Break things virtually in a satisfying way.", "img": "/static/images/walk.jpg", "link": "#"},
+            {"title": "Target Pop", "desc": "Fast-paced popping game to release frustration.", "img": "/static/images/puzzle.jpg", "link": "#"},
+            
+        ],
+        "Anxious": [
+            {"title": "Breath Bubble", "desc": "Match your breath with this soothing app.", "img": "/static/images/ocean.jpg", "link": "#"},
+            {"title": "Zen Stack", "desc": "Stack tiles and breathe easy.", "img": "/static/images/walk.jpg", "link": "#"},
+            
+        ],
+        "Lonely": [
+            {"title": "Virtual Campfire", "desc": "Sit around a cozy fire with ambient sounds.", "img": "/static/images/breathe.jpg", "link": "#"},
+            
+        ],
+        "Hopeful": [
+            {"title": "Dream Journey", "desc": "Embark on a beautiful dreamy ride.", "img": "/static/images/walk.jpg", "link": "#"},
+            
+        ],
+        "Heavy": [
+            {"title": "Ocean Breather", "desc": "Follow waves and regulate your breath.", "img": "/static/images/ocean.jpg", "link": "#"},
+            
+        ],
+        "Numb": [
+            {"title": "Color Ripple", "desc": "Watch ripples form with every click.", "img": "/static/images/pond.jpg", "link": "#"},
+            
+        ],
+        "Joyful": [
+            {"title": "Happy Hop", "desc": "Jump with joy in this cute arcade.", "img": "/static/images/puzzle.jpg", "link": "#"},
+            
+        ],
+        "Motivated": [
+            {"title": "Build Empire", "desc": "Start with nothing, build your legacy.", "img": "/static/images/pond.jpg", "link": "#"},
+            
+        ],
+        "Confused": [
+            {"title": "Mind Maze", "desc": "Solve creative puzzles to clear your mind.", "img": "/static/images/walk.jpg", "link": "#"},
+            
+        ],
+    }
+
+    selected_games = mood_game_map.get(mood, [])
+
+    return render_template('games.html', games=selected_games, mood=mood)

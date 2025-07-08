@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood-Based Games</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 Games for Your Mood: {{ mood }}</h1>
+    <div class="games-grid">
+      {% for game in games %}
+        <div class="game-card">
+          <img class="game-image" src="{{ game.img }}" alt="{{ game.title }}">
+          <div class="game-content">
+            <div class="game-title">{{ game.title }}</div>
+            <div class="game-desc">{{ game.desc }}</div>
+            <a class="play-btn" href="{{ game.url }}" target="_blank">Play Now</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="back-link">
+      <a href="/">← Back to Reflection Wall</a>
+    </div>
+  </div>
+</body>
+</html>

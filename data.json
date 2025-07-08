@@ -1,17 +1,403 @@
-
-{
-  "title": "Unheard Echoes",
-  "description": "A sample application",
-  "items": [
+[
     {
-      "id": 1,
-      "name": "Echo 1",
-      "content": "First echo content"
+        "text": "i feel sad",
+        "mood": "Sad",
+        "quote": "We must embrace pain and burn it as fuel for our journey. \u2014 Kenji Miyazawa",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "037124f5-9628-4a6d-bb30-4969a35c3256"
     },
     {
-      "id": 2,
-      "name": "Echo 2",
-      "content": "Second echo content"
+        "text": "saadd",
+        "mood": "Numb",
+        "quote": "Real growth comes through intense, difficult, and challenging situations. \u2014 Kamal Ravikant",
+        "media": {
+            "spotify": "https://open.spotify.com/search/neutral%20music",
+            "youtube": "https://www.youtube.com/results?search_query=neutral+music+playlist"
+        },
+        "user_id": "037124f5-9628-4a6d-bb30-4969a35c3256"
+    },
+    {
+        "text": "i feel sad",
+        "mood": "Sad",
+        "quote": "If you can't, you must. If you must, you can. \u2014 Tony Robbins",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "d4c65d55-7aa7-4526-9316-09b08466fe33"
+    },
+    {
+        "text": "i feel awkward and sad",
+        "mood": "Sad",
+        "quote": "To be of use to the world is the only way to be happy. \u2014 Hans Christian Andersen",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "b16a1b24-479b-4d86-97fa-69564136f41d"
+    },
+    {
+        "text": "hi im kinda dying",
+        "mood": "Numb",
+        "quote": "The only normal people are the ones you don't know very well. \u2014 Alfred Adler",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "f135aee7-79aa-4e49-ad4e-1a2b3b83643f"
+    },
+    {
+        "text": "i feel very exhausted",
+        "mood": "Tired",
+        "quote": "The secret of life isn't what happens to you, but what you do with what happens to you. \u2014 Norman Vincent Peale",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "ff2f5bca-aebd-4000-8891-4048a3c15d8b"
+    },
+    {
+        "text": "happy",
+        "mood": "Hopeful",
+        "quote": "Two roads diverged in a wood, and I took the one less traveled by, and that has made all the difference. \u2014 Robert Frost",
+        "media": {
+            "spotify": "https://open.spotify.com/search/joy%20music",
+            "youtube": "https://www.youtube.com/results?search_query=joy+music+playlist"
+        },
+        "user_id": "3f7af69b-04b2-4651-ae9e-d63f51aaf446"
+    },
+    {
+        "text": "happy",
+        "mood": "Hopeful",
+        "quote": "Anything worth doing is worth doing slowly. \u2014 Mae West",
+        "media": {
+            "spotify": "https://open.spotify.com/search/joy%20music",
+            "youtube": "https://www.youtube.com/results?search_query=joy+music+playlist"
+        },
+        "user_id": "3f7af69b-04b2-4651-ae9e-d63f51aaf446"
+    },
+    {
+        "text": "i feel bad",
+        "mood": "Heavy",
+        "quote": "Lying can never save us from another lie. \u2014 Vaclav Havel",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "54f6da0d-e94c-4e79-ab42-20a8127d215e"
+    },
+    {
+        "text": "i feel awkward now",
+        "mood": "Heavy",
+        "quote": "Nothing is hopeless; we must hope for everything. \u2014 Euripides",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "e33af0e4-02f1-436d-b055-01093bcd400d"
+    },
+    {
+        "text": "very angry, need a break from everything",
+        "mood": "Heavy",
+        "quote": "You can live a whole life time never being awake. \u2014 Dan Millman",
+        "media": {
+            "spotify": "https://open.spotify.com/search/anger%20music",
+            "youtube": "https://www.youtube.com/results?search_query=anger+music+playlist"
+        },
+        "user_id": "4a803945-300b-450d-a9b9-42ba1a603990"
+    },
+    {
+        "text": "i feel overwhelmed",
+        "mood": "Numb",
+        "quote": "When asked, how do you write? I invariably answer, one word at a time. \u2014 Stephen King",
+        "media": {
+            "spotify": "https://open.spotify.com/search/surprise%20music",
+            "youtube": "https://www.youtube.com/results?search_query=surprise+music+playlist"
+        },
+        "user_id": "2ccb43aa-981d-4bc5-8c31-72b22104cba9"
+    },
+    {
+        "text": "its very sad",
+        "mood": "Heavy",
+        "quote": "Before anything else, preparation is the key to success. \u2014 Alexander Graham Bell",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "2ccb43aa-981d-4bc5-8c31-72b22104cba9"
+    },
+    {
+        "text": "very very very sad and angry",
+        "mood": "Heavy",
+        "quote": "The people who succeed are irrationally passionate about something. \u2014 Naval Ravikant",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "291cb35a-25c9-43c4-9682-b5ea32681a67"
+    },
+    {
+        "text": "ahh very sadd\r\n",
+        "mood": "Numb",
+        "quote": "Even though you are on the right track - you will get run over if you just sit there. \u2014 Will Rogers",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "7f83de7a-63f8-4f7e-9df5-278f7b25e3c6"
+    },
+    {
+        "text": "i feel sadd",
+        "mood": "Numb",
+        "quote": "Sometimes you have to shut your eyes, so you can see the real beauty. \u2014 Kilian Jornet",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "4dcc5648-8330-4fc4-91b9-ecf80852fc55"
+    },
+    {
+        "text": "why the world is really cruel",
+        "mood": "Heavy",
+        "quote": "Yesterday is history, tomorrow is a mystery, today is God's gift, that's why we call it the present. \u2014 Joan Rivers",
+        "media": {
+            "spotify": "https://open.spotify.com/search/anger%20music",
+            "youtube": "https://www.youtube.com/results?search_query=anger+music+playlist"
+        },
+        "user_id": "3e18d5da-2a44-4d37-9780-5223f1a95aed"
+    },
+    {
+        "text": "very sad ",
+        "mood": "Heavy",
+        "quote": "Stop acting so small. You are the universe in ecstatic motion. \u2014 Rumi",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "86e681d8-34c9-4a38-b10b-80588ed6a15a"
+    },
+    {
+        "text": "i feel awkward ",
+        "mood": "Heavy",
+        "quote": "If you have to be in a soap opera try not to be cast in the worst role. \u2014 Judy Garland",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "86e681d8-34c9-4a38-b10b-80588ed6a15a"
+    },
+    {
+        "text": "I feel broken after the argument with my best friend.",
+        "mood": "Numb",
+        "quote": "If you want to achieve greatness stop asking for permission. \u2014 Unknown",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "609a94fb-4d19-4df7-b520-fd08dd278d24"
+    },
+    {
+        "text": "I'm mentally tired from too much work",
+        "mood": "Numb",
+        "quote": "Do something to move yourself toward your major goal every day. \u2014 Brian Tracy",
+        "media": {
+            "spotify": "",
+            "youtube": ""
+        },
+        "user_id": "7c7f4b3d-3282-4143-8ac6-b8e0b4f5077d"
+    },
+    {
+        "text": "very very sad and pathetic",
+        "mood": "Heavy",
+        "quote": "Every moment of happiness requires a great amount of Ignorance \u2014 Honore de Balzac",
+        "media": {
+            "spotify": "",
+            "youtube": ""
+        },
+        "user_id": "97c43203-25c9-422d-a600-ca5da51c2dca"
+    },
+    {
+        "text": "what to do overwhelmed a lot",
+        "mood": "Numb",
+        "quote": "You can't wait for inspiration. You have to go after it with a club.  \u2014 Jack London",
+        "media": {
+            "spotify": "",
+            "youtube": ""
+        },
+        "user_id": "6fb02568-7a9e-48d2-9c50-d3f6350d4e05"
+    },
+    {
+        "text": "ver sad",
+        "mood": "Heavy",
+        "quote": "All power is from within and therefore under our control. \u2014 Robert Collier",
+        "user_id": "03e8ac29-7620-4773-8263-006940d47947"
+    },
+    {
+        "text": "i feel sad",
+        "mood": "Heavy",
+        "quote": "Learn to value yourself, which means: fight for your happiness. \u2014 Ayn Rand",
+        "media": {
+            "spotify": "",
+            "youtube": ""
+        },
+        "user_id": "09d76884-4c42-45fe-87d7-fa330aaf171e"
+    },
+    {
+        "text": "I\u2019m overwhelmed and tired of everything",
+        "mood": "Heavy",
+        "quote": "Make peace within, and there will be no one who can overcome you. And no one you will wish to overcome. \u2014 Dan Millman",
+        "media": {
+            "spotify": "",
+            "youtube": ""
+        },
+        "user_id": "a40d98b0-116a-47e6-96da-7d57780ca791"
+    },
+    {
+        "text": "I feel so broken and empty.",
+        "mood": "Numb",
+        "quote": "Our greatest weakness lies in giving up. The most certain way to succeed is always to try just one more time. \u2014 Thomas Edison",
+        "media": {
+            "spotify": "",
+            "youtube": ""
+        },
+        "user_id": "bb14115b-6339-42f0-97c9-060f66e9aa6b"
+    },
+    {
+        "text": "may be pretty saaddd",
+        "mood": "Numb",
+        "quote": "A man sooner or later discovers that he is the master-gardener of his soul, the director of his life. \u2014 James Allen",
+        "media": {
+            "spotify": "",
+            "youtube": ""
+        },
+        "user_id": "a3345f57-d005-4fb3-be9c-a676e04ca9b3"
+    },
+    {
+        "text": "i feel awkward ",
+        "mood": "Heavy",
+        "quote": "It's your life; you don't need someone's permission to live the life you want. Be brave to live from your heart. \u2014 Roy T. Bennett",
+        "media": {
+            "spotify": "https://open.spotify.com/playlist/37i9dQZF1DX3PIPIT6lEg5",
+            "youtube": "https://www.youtube.com/watch?v=hlWiI4xVXKY"
+        },
+        "user_id": "ab384a11-b328-463a-b5d0-165d3ff26ec3"
+    },
+    {
+        "text": "i feel pathetic",
+        "mood": "Heavy",
+        "quote": "There's more to life than being a passenger. \u2014 Amelia Earhart",
+        "user_id": "69ecc758-349c-4231-933c-0f280bb262fe"
+    },
+    {
+        "text": "why is it too sad all of sudden",
+        "mood": "Numb",
+        "quote": "There is no fear for one whose mind is not filled with desires. \u2014 Buddha",
+        "user_id": "69ecc758-349c-4231-933c-0f280bb262fe"
+    },
+    {
+        "text": "why so depressed i am?",
+        "mood": "Numb",
+        "quote": "You will face many defeats in life, but never let yourself be defeated. \u2014 Maya Angelou",
+        "user_id": "4b9be131-b35b-47da-8ef5-a3ff083f20d6"
+    },
+    {
+        "text": "i feel very sad now",
+        "mood": "Heavy",
+        "quote": "Courage is almost a contradiction in terms. It means a strong desire to live taking the form of a readiness to die. \u2014 Gilbert Chesterton",
+        "user_id": "4b9be131-b35b-47da-8ef5-a3ff083f20d6"
+    },
+    {
+        "text": "i feel pretty sad",
+        "mood": "Numb",
+        "quote": "Trying to predict the future is like trying to drive down a country road at night with no lights while looking out the back window. \u2014 Peter Drucker",
+        "user_id": "0b4756b4-3721-4bd0-adb4-87a596601fba"
+    },
+    {
+        "text": "how can it be so overwhelming and depressing at the same time?",
+        "mood": "Numb",
+        "quote": "There is no self-discovery without pain and loss. \u2014 Anita Krizzan"
+    },
+    {
+        "text": "why is the world so cruel",
+        "mood": "Heavy",
+        "quote": "Never give way to laziness. \u2014 Bhagavad Gita"
+    },
+    {
+        "text": "very sad and bad",
+        "mood": "Heavy",
+        "quote": "\ud83e\udde0 Even if the AI fails, your voice matters. Try again soon."
+    },
+    {
+        "text": "i feel very very sad",
+        "mood": "Heavy",
+        "quote": "\ud83e\udde0 Even if the AI fails, your voice matters. Try again soon."
+    },
+    {
+        "text": "depressed to the core",
+        "mood": "Numb",
+        "quote": "\u26a0\ufe0f AI is tired. You're not alone. Try again soon."
+    },
+    {
+        "text": "very badd angryy",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "Everything feels too much today.",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "I feel like everything\u2019s falling apart.",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "hi",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "I\u2019m feeling completely lost today",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "what to doo",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "sadddd",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "kinda saddd\r\ndepressed, in frustation, idk what to say",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "pleasee help mee",
+        "mood": "Numb",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "i feel sad",
+        "mood": "Heavy",
+        "quote": "You're not alone. Stay soft with yourself."
+    },
+    {
+        "text": "i feel bad about myself and overwhelming\r\n",
+        "mood": "Numb",
+        "quote": "You are not alone. Stay soft with yourself."
+    },
+    {
+        "text": "saddd",
+        "mood": "Numb",
+        "quote": "You are not alone. Stay soft with yourself."
     }
-  ]
-}
+]
