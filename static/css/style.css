@@ -7,12 +7,19 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Nunito', sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-  background-attachment: fixed;
+  background: linear-gradient(135deg, #e8f4fd 0%, #f5f7ff 30%, #fff5f5 70%, #f0f9ff 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
   color: #333;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* Floating elements animation */
@@ -24,11 +31,11 @@ body::before {
   width: 100%;
   height: 100%;
   background-image: 
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
-    radial-gradient(circle at 60% 80%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    radial-gradient(circle at 90% 40%, rgba(255, 255, 255, 0.06) 3px, transparent 3px);
-  background-size: 100px 100px, 150px 150px, 200px 200px;
-  animation: floatElements 20s ease-in-out infinite;
+    radial-gradient(circle at 20% 20%, rgba(102, 126, 234, 0.08) 2px, transparent 2px),
+    radial-gradient(circle at 60% 80%, rgba(118, 75, 162, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 90% 40%, rgba(240, 147, 251, 0.05) 3px, transparent 3px);
+  background-size: 120px 120px, 180px 180px, 250px 250px;
+  animation: floatElements 25s ease-in-out infinite;
   pointer-events: none;
   z-index: -1;
 }
@@ -96,15 +103,14 @@ body::before {
   max-width: 700px;
   margin: 20px auto;
   padding: 40px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border-radius: 30px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transform: translateY(0);
-  transition: all 0.4s ease;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   position: relative;
-  overflow: hidden;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .container::before {
@@ -114,8 +120,8 @@ body::before {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transition: left 0.8s ease;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.08), transparent);
+  transition: left 0.6s ease;
 }
 
 .container:hover::before {
@@ -123,8 +129,8 @@ body::before {
 }
 
 .container:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.15);
 }
 
 h1 {
@@ -395,132 +401,197 @@ form button:active {
 }
 
 .media-suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
   margin-top: 30px;
-  justify-content: center;
+  margin-bottom: 40px;
 }
 
 .media-card {
-  background: linear-gradient(135deg, rgba(248, 248, 255, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 255, 0.95) 100%);
   padding: 25px;
-  border-radius: 20px;
-  width: 280px;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
   text-align: center;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   border: 2px solid transparent;
   position: relative;
   overflow: hidden;
   opacity: 0;
-  animation: cardSlideIn 0.8s ease 2.4s forwards;
+  animation: cardSlideIn 0.8s ease forwards;
 }
 
+.media-card:nth-child(1) { animation-delay: 0.3s; }
+.media-card:nth-child(2) { animation-delay: 0.5s; }
+
 @keyframes cardSlideIn {
-  from { opacity: 0; transform: translateY(50px) rotateY(10deg); }
-  to { opacity: 1; transform: translateY(0) rotateY(0deg); }
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .media-card::before {
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  transition: left 0.8s ease;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
 .media-card:hover::before {
-  left: 100%;
+  opacity: 0.6;
 }
 
 .media-card:hover {
-  transform: translateY(-12px) scale(1.05) rotateY(5deg);
-  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
-  border-color: rgba(102, 126, 234, 0.4);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.3);
 }
 
 .media-title {
   font-weight: 700;
   margin-bottom: 15px;
   color: #444;
+  font-size: 1.1rem;
 }
 
 .media-card a {
   text-decoration: none;
-  color: #667eea;
+  color: white;
   font-weight: 600;
-  padding: 10px 20px;
-  border-radius: 20px;
-  background: rgba(102, 126, 234, 0.1);
+  padding: 12px 24px;
+  border-radius: 25px;
   transition: all 0.4s ease;
   display: inline-block;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
 .media-card a:hover {
-  background: #667eea;
-  color: white;
-  transform: scale(1.1) translateY(-2px);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
 .media-card.spotify {
-  border-left: 5px solid #1DB954;
+  border-left: 4px solid #1DB954;
+  color: #1DB954;
+}
+
+.media-card.spotify a {
+  background: linear-gradient(135deg, #1DB954, #1ed760);
 }
 
 .media-card.youtube {
-  border-left: 5px solid #FF0000;
+  border-left: 4px solid #FF0000;
+  color: #FF0000;
 }
 
-.games-link {
+.media-card.youtube a {
+  background: linear-gradient(135deg, #FF0000, #ff4444);
+}
+
+.games-section {
+  margin-top: 40px;
+  padding: 30px;
+  background: linear-gradient(135deg, rgba(126, 87, 194, 0.08) 0%, rgba(102, 126, 234, 0.08) 50%, rgba(240, 147, 251, 0.08) 100%);
+  border-radius: 25px;
+  border: 2px solid rgba(126, 87, 194, 0.15);
+  position: relative;
+  overflow: hidden;
   text-align: center;
-  margin-top: 30px;
-  padding: 25px;
-  background: linear-gradient(135deg, rgba(126, 87, 194, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);
-  border-radius: 20px;
-  border: 2px solid rgba(126, 87, 194, 0.2);
-  transition: all 0.4s ease;
+  opacity: 0;
+  animation: gamesSectionAppear 0.8s ease 0.7s forwards;
+}
+
+@keyframes gamesSectionAppear {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.games-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 25% 25%, rgba(126, 87, 194, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.games-section-content {
+  position: relative;
+  z-index: 1;
+}
+
+.games-section h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #5a4bb3;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.games-section h3::before {
+  content: '🎮';
+  font-size: 1.2rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.games-section p {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.games-link-btn {
+  background: linear-gradient(135deg, #7E57C2 0%, #667eea 50%, #9c88ff 100%);
+  color: white;
+  padding: 16px 35px;
+  border-radius: 35px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(126, 87, 194, 0.3);
   position: relative;
   overflow: hidden;
 }
 
-.games-link::before {
+.games-link-btn::before {
   content: '';
   position: absolute;
   top: 0;
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(126, 87, 194, 0.1), transparent);
-  transition: left 0.6s ease;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.8s ease;
 }
 
-.games-link:hover::before {
+.games-link-btn:hover::before {
   left: 100%;
 }
 
-.games-link:hover {
-  background: linear-gradient(135deg, rgba(126, 87, 194, 0.15) 0%, rgba(102, 126, 234, 0.15) 100%);
-  transform: scale(1.03);
+.games-link-btn:hover {
+  transform: translateY(-6px) scale(1.08);
+  box-shadow: 0 20px 50px rgba(126, 87, 194, 0.5);
+  background: linear-gradient(135deg, #8e67d4 0%, #7890ff 50%, #a898ff 100%);
 }
 
-.games-link a {
-  background: linear-gradient(135deg, #7E57C2 0%, #667eea 100%);
-  color: white;
-  padding: 15px 30px;
-  border-radius: 30px;
-  text-decoration: none;
-  display: inline-block;
-  font-weight: 600;
-  transition: all 0.4s ease;
-  box-shadow: 0 8px 25px rgba(126, 87, 194, 0.3);
-}
-
-.games-link a:hover {
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 15px 40px rgba(126, 87, 194, 0.5);
+.games-link-btn:active {
+  transform: translateY(-3px) scale(1.05);
 }
 
 .games-grid {
@@ -818,13 +889,22 @@ hr::before {
   }
   
   .media-suggestions {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
   
   .media-card {
-    width: 100%;
-    max-width: 350px;
+    padding: 20px;
+  }
+  
+  .games-section {
+    padding: 20px;
+    margin-top: 30px;
+  }
+  
+  .games-link-btn {
+    padding: 14px 28px;
+    font-size: 1rem;
   }
   
   .floating-orb {
