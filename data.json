@@ -2,6 +2,16 @@
     {
         "text": "i feel sad",
         "mood": "Sad",
+        "quote": "Anything becomes interesting if you look at it long enough.. \u2014 Gustave Flaubert",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "406b7dd6-767b-4247-8d68-ce35fbb2dc3f"
+    },
+    {
+        "text": "i feel sad",
+        "mood": "Sad",
         "quote": "There are two ways of seeing: with the body and with the soul. The body's sight can sometimes forget, but the soul remembers forever. \u2014 Alexandre Dumas",
         "media": {
             "spotify": "https://open.spotify.com/search/sadness%20music",
