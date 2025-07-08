@@ -230,16 +230,10 @@ form button:active {
   border-radius: 20px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
   margin-top: 30px;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: box-shadow 0.3s ease;
   position: relative;
   overflow: hidden;
-  opacity: 0;
-  animation: postAppear 0.8s ease 1.5s forwards;
-}
-
-@keyframes postAppear {
-  from { opacity: 0; transform: translateY(30px) rotateX(10deg); }
-  to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+  opacity: 1;
 }
 
 .post::before {
@@ -259,9 +253,7 @@ form button:active {
 }
 
 .post:hover {
-  transform: translateY(-2px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-  border-left-color: #764ba2;
 }
 
 .mood {
@@ -373,20 +365,11 @@ form button:active {
   border-radius: 18px;
   box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
   text-align: center;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: box-shadow 0.3s ease;
   border: 2px solid transparent;
   position: relative;
   overflow: hidden;
-  opacity: 0;
-  animation: cardSlideIn 0.8s ease forwards;
-}
-
-.media-card:nth-child(1) { animation-delay: 0.3s; }
-.media-card:nth-child(2) { animation-delay: 0.5s; }
-
-@keyframes cardSlideIn {
-  from { opacity: 0; transform: translateY(30px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  opacity: 1;
 }
 
 .media-card::before {
@@ -406,7 +389,6 @@ form button:active {
 }
 
 .media-card:hover {
-  transform: translateY(-3px);
   box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
   border-color: rgba(102, 126, 234, 0.3);
 }
@@ -461,13 +443,7 @@ form button:active {
   position: relative;
   overflow: hidden;
   text-align: center;
-  opacity: 0;
-  animation: gamesSectionAppear 0.8s ease 0.7s forwards;
-}
-
-@keyframes gamesSectionAppear {
-  from { opacity: 0; transform: translateY(40px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  opacity: 1;
 }
 
 .games-section::before {
@@ -566,21 +542,11 @@ form button:active {
   padding: 25px;
   box-shadow: 0 15px 40px rgba(0,0,0,0.08);
   text-align: center;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: box-shadow 0.3s ease;
   border: 2px solid transparent;
   position: relative;
   overflow: hidden;
-  opacity: 0;
-  animation: gameCardAppear 0.8s ease forwards;
-}
-
-.game-card:nth-child(1) { animation-delay: 0.2s; }
-.game-card:nth-child(2) { animation-delay: 0.4s; }
-.game-card:nth-child(3) { animation-delay: 0.6s; }
-
-@keyframes gameCardAppear {
-  from { opacity: 0; transform: translateY(50px) scale(0.9); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  opacity: 1;
 }
 
 .game-card::before {
@@ -600,8 +566,7 @@ form button:active {
 }
 
 .game-card:hover {
-  transform: translateY(-15px) scale(1.05);
-  box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
   border-color: rgba(102, 126, 234, 0.4);
 }
 
@@ -620,7 +585,7 @@ form button:active {
 }
 
 .game-card:hover .game-img-container {
-  transform: scale(1.05) rotateZ(2deg);
+  transform: scale(1.02);
 }
 
 .game-img {
@@ -726,21 +691,11 @@ form button:active {
   border-radius: 25px;
   margin-bottom: 30px;
   box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: box-shadow 0.3s ease;
   border: 2px solid transparent;
   position: relative;
   overflow: hidden;
-  opacity: 0;
-  animation: activitySlideIn 0.8s ease forwards;
-}
-
-.activity-card:nth-child(1) { animation-delay: 0.3s; }
-.activity-card:nth-child(2) { animation-delay: 0.6s; }
-.activity-card:nth-child(3) { animation-delay: 0.9s; }
-
-@keyframes activitySlideIn {
-  from { opacity: 0; transform: translateX(-50px) rotateY(-10deg); }
-  to { opacity: 1; transform: translateX(0) rotateY(0deg); }
+  opacity: 1;
 }
 
 .activity-card::before {
@@ -760,8 +715,7 @@ form button:active {
 }
 
 .activity-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.12);
   border-color: rgba(102, 126, 234, 0.3);
 }
 
@@ -781,7 +735,7 @@ form button:active {
 }
 
 .activity-card:hover iframe {
-  transform: scale(1.02) rotateZ(1deg);
+  transform: scale(1.01);
 }
 
 .activity-card p {
