@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,21 +10,31 @@
 <body>
   <div class="container">
     <h1>🎮 Games for Your Mood: {{ mood }}</h1>
-    <div class="games-grid">
-      {% for game in games %}
-        <div class="game-card">
-          <img class="game-image" src="{{ game.img }}" alt="{{ game.title }}">
-          <div class="game-content">
-            <div class="game-title">{{ game.title }}</div>
-            <div class="game-desc">{{ game.desc }}</div>
-            <a class="play-btn" href="{{ game.url }}" target="_blank">Play Now</a>
+    <p class="tagline">Interactive games curated for your current emotional state</p>
+    
+    {% if games %}
+      <div class="games-grid">
+        {% for game in games %}
+          <div class="game-card">
+            <div class="game-img-container">
+              <img class="game-img" src="{{ game.img }}" alt="{{ game.title }}" onerror="this.src='/static/images/puzzle.jpg'">
+            </div>
+            <div class="game-content">
+              <h3 class="game-title">{{ game.title }}</h3>
+              <p class="game-desc">{{ game.desc }}</p>
+              <a class="play-btn" href="{{ game.url }}" target="_blank">Play Now →</a>
+            </div>
           </div>
-        </div>
-      {% endfor %}
-    </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="no-games">
+        <p>No games available for your current mood. Try sharing another reflection!</p>
+      </div>
+    {% endif %}
 
     <div class="back-link">
-      <a href="/">← Back to Reflection Wall</a>
+      <a href="/" class="back-button">← Back to Reflection Wall</a>
     </div>
   </div>
 </body>
