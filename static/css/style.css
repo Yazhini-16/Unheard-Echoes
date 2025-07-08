@@ -8,16 +8,88 @@ body {
   padding: 0;
   font-family: 'Nunito', sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-  background-size: 400% 400%;
-  animation: gradientShift 10s ease infinite;
+  background-attachment: fixed;
   color: #333;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
 }
 
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Floating elements animation */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 60% 80%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 90% 40%, rgba(255, 255, 255, 0.06) 3px, transparent 3px);
+  background-size: 100px 100px, 150px 150px, 200px 200px;
+  animation: floatElements 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes floatElements {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(10px, -10px) rotate(1deg); }
+  50% { transform: translate(-5px, 5px) rotate(-1deg); }
+  75% { transform: translate(5px, 10px) rotate(0.5deg); }
+}
+
+/* Floating orbs */
+.floating-orb {
+  position: fixed;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.floating-orb:nth-child(1) {
+  width: 60px;
+  height: 60px;
+  top: 10%;
+  left: 10%;
+  animation: float1 15s ease-in-out infinite;
+}
+
+.floating-orb:nth-child(2) {
+  width: 40px;
+  height: 40px;
+  top: 60%;
+  right: 15%;
+  animation: float2 18s ease-in-out infinite reverse;
+}
+
+.floating-orb:nth-child(3) {
+  width: 80px;
+  height: 80px;
+  bottom: 20%;
+  left: 20%;
+  animation: float3 22s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.1); }
+  66% { transform: translate(-20px, 30px) scale(0.9); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, -30px) scale(1.2); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  25% { transform: translate(20px, -40px) scale(1.1) rotate(90deg); }
+  50% { transform: translate(-30px, -20px) scale(0.8) rotate(180deg); }
+  75% { transform: translate(10px, 20px) scale(1.05) rotate(270deg); }
 }
 
 .container {
@@ -30,11 +102,28 @@ body {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
   transform: translateY(0);
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.8s ease;
+}
+
+.container:hover::before {
+  left: 100%;
 }
 
 .container:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
 }
 
@@ -47,12 +136,26 @@ h1 {
   background-clip: text;
   margin-bottom: 10px;
   text-align: center;
-  animation: fadeInDown 0.8s ease;
+  animation: slideInFromTop 1s ease;
+  position: relative;
 }
 
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-30px); }
+h1::after {
+  content: '✨';
+  position: absolute;
+  right: -30px;
+  top: 0;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes slideInFromTop {
+  from { opacity: 0; transform: translateY(-50px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
 }
 
 .tagline {
@@ -60,22 +163,22 @@ h1 {
   text-align: center;
   color: #666;
   margin-bottom: 30px;
-  opacity: 0.8;
-  animation: fadeIn 1s ease 0.3s both;
+  opacity: 0;
+  animation: fadeInSlide 1s ease 0.5s forwards;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 0.8; transform: translateX(0); }
 }
 
 form {
-  animation: fadeInUp 0.8s ease 0.5s both;
+  animation: scaleIn 0.8s ease 0.8s both;
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 form textarea {
@@ -89,29 +192,30 @@ form textarea {
   font-family: inherit;
   font-size: 1rem;
   resize: none;
-  background: rgba(255, 255, 255, 0.8);
-  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.4s ease;
   outline: none;
+  position: relative;
 }
 
 form textarea:focus {
   border-color: #667eea;
-  box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
   transform: scale(1.02);
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 1);
 }
 
 form button {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
-  padding: 15px 30px;
+  padding: 15px 35px;
   font-size: 1.1rem;
   font-weight: 600;
   margin-top: 20px;
   border-radius: 50px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   display: block;
   margin-left: auto;
   margin-right: auto;
@@ -120,7 +224,7 @@ form button {
   overflow: hidden;
 }
 
-form button:before {
+form button::before {
   content: '';
   position: absolute;
   top: 0;
@@ -128,58 +232,71 @@ form button:before {
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transition: left 0.5s;
+  transition: left 0.6s ease;
 }
 
-form button:hover:before {
+form button:hover::before {
   left: 100%;
 }
 
 form button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
 }
 
 form button:active {
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.02);
 }
 
 .wall {
   margin-top: 50px;
-  animation: fadeInUp 0.8s ease 0.7s both;
+  animation: slideInFromBottom 1s ease 1.2s both;
+}
+
+@keyframes slideInFromBottom {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .post {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 255, 0.9) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 249, 255, 0.95) 100%);
   border-left: 6px solid #667eea;
   padding: 30px;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
   margin-top: 30px;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  opacity: 0;
+  animation: postAppear 0.8s ease 1.5s forwards;
 }
 
-.post:before {
+@keyframes postAppear {
+  from { opacity: 0; transform: translateY(30px) rotateX(10deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+}
+
+.post::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 3px;
   background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s ease;
 }
 
-.post:hover:before {
+.post:hover::before {
   opacity: 1;
 }
 
 .post:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+  border-left-color: #764ba2;
 }
 
 .mood {
@@ -187,6 +304,12 @@ form button:active {
   color: #667eea;
   margin-bottom: 15px;
   font-size: 1.1rem;
+  animation: fadeInLeft 0.6s ease 1.8s both;
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .entry {
@@ -194,6 +317,12 @@ form button:active {
   line-height: 1.6;
   margin-bottom: 20px;
   color: #444;
+  animation: fadeInRight 0.6s ease 2s both;
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .quote, .quote-box {
@@ -205,6 +334,12 @@ form button:active {
   border-radius: 15px;
   border-left: 4px solid #667eea;
   position: relative;
+  animation: fadeInUp 0.6s ease 2.2s both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .quote:before, .quote-box:before {
@@ -212,9 +347,15 @@ form button:active {
   font-size: 3rem;
   color: #667eea;
   position: absolute;
-  top: -5px;
+  top: -10px;
   left: 15px;
   opacity: 0.3;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .back-button {
@@ -223,41 +364,65 @@ form button:active {
   color: #667eea;
   font-weight: 600;
   text-decoration: none;
-  padding: 10px 20px;
+  padding: 12px 25px;
   border-radius: 25px;
   background: rgba(102, 126, 234, 0.1);
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   border: 2px solid rgba(102, 126, 234, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.back-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.back-button:hover::before {
+  left: 100%;
 }
 
 .back-button:hover {
   background: rgba(102, 126, 234, 0.2);
-  transform: translateX(-5px);
+  transform: translateX(-8px) scale(1.05);
   border-color: #667eea;
 }
 
 .media-suggestions {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 25px;
   margin-top: 30px;
   justify-content: center;
 }
 
 .media-card {
-  background: linear-gradient(135deg, rgba(248, 248, 255, 0.9) 0%, rgba(255, 255, 255, 0.9) 100%);
+  background: linear-gradient(135deg, rgba(248, 248, 255, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
   padding: 25px;
   border-radius: 20px;
   width: 280px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
   text-align: center;
-  transition: all 0.4s ease;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   border: 2px solid transparent;
   position: relative;
   overflow: hidden;
+  opacity: 0;
+  animation: cardSlideIn 0.8s ease 2.4s forwards;
 }
 
-.media-card:before {
+@keyframes cardSlideIn {
+  from { opacity: 0; transform: translateY(50px) rotateY(10deg); }
+  to { opacity: 1; transform: translateY(0) rotateY(0deg); }
+}
+
+.media-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -265,17 +430,17 @@ form button:active {
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  transition: left 0.6s;
+  transition: left 0.8s ease;
 }
 
-.media-card:hover:before {
+.media-card:hover::before {
   left: 100%;
 }
 
 .media-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-  border-color: rgba(102, 126, 234, 0.3);
+  transform: translateY(-12px) scale(1.05) rotateY(5deg);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+  border-color: rgba(102, 126, 234, 0.4);
 }
 
 .media-title {
@@ -288,17 +453,17 @@ form button:active {
   text-decoration: none;
   color: #667eea;
   font-weight: 600;
-  padding: 8px 16px;
+  padding: 10px 20px;
   border-radius: 20px;
   background: rgba(102, 126, 234, 0.1);
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   display: inline-block;
 }
 
 .media-card a:hover {
   background: #667eea;
   color: white;
-  transform: scale(1.05);
+  transform: scale(1.1) translateY(-2px);
 }
 
 .media-card.spotify {
@@ -316,12 +481,29 @@ form button:active {
   background: linear-gradient(135deg, rgba(126, 87, 194, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);
   border-radius: 20px;
   border: 2px solid rgba(126, 87, 194, 0.2);
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.games-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(126, 87, 194, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.games-link:hover::before {
+  left: 100%;
 }
 
 .games-link:hover {
   background: linear-gradient(135deg, rgba(126, 87, 194, 0.15) 0%, rgba(102, 126, 234, 0.15) 100%);
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .games-link a {
@@ -332,13 +514,13 @@ form button:active {
   text-decoration: none;
   display: inline-block;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   box-shadow: 0 8px 25px rgba(126, 87, 194, 0.3);
 }
 
 .games-link a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(126, 87, 194, 0.4);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(126, 87, 194, 0.5);
 }
 
 .games-grid {
@@ -354,13 +536,24 @@ form button:active {
   padding: 25px;
   box-shadow: 0 15px 40px rgba(0,0,0,0.08);
   text-align: center;
-  transition: all 0.4s ease;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   border: 2px solid transparent;
   position: relative;
   overflow: hidden;
+  opacity: 0;
+  animation: gameCardAppear 0.8s ease forwards;
 }
 
-.game-card:before {
+.game-card:nth-child(1) { animation-delay: 0.2s; }
+.game-card:nth-child(2) { animation-delay: 0.4s; }
+.game-card:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes gameCardAppear {
+  from { opacity: 0; transform: translateY(50px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.game-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -369,17 +562,17 @@ form button:active {
   bottom: 0;
   background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s ease;
 }
 
-.game-card:hover:before {
+.game-card:hover::before {
   opacity: 1;
 }
 
 .game-card:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
-  border-color: rgba(102, 126, 234, 0.3);
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+  border-color: rgba(102, 126, 234, 0.4);
 }
 
 .game-img-container {
@@ -393,11 +586,11 @@ form button:active {
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
 }
 
 .game-card:hover .game-img-container {
-  transform: scale(1.05);
+  transform: scale(1.05) rotateZ(2deg);
 }
 
 .game-img {
@@ -405,7 +598,7 @@ form button:active {
   height: 100%;
   object-fit: cover;
   border-radius: 18px;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease;
 }
 
 .game-card:hover .game-img {
@@ -423,7 +616,7 @@ form button:active {
   font-weight: 700;
   color: #444;
   margin-bottom: 12px;
-  transition: color 0.3s ease;
+  transition: color 0.4s ease;
 }
 
 .game-card:hover .game-title {
@@ -445,14 +638,14 @@ form button:active {
   border-radius: 30px;
   text-decoration: none;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   margin-top: 10px;
   box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
   position: relative;
   overflow: hidden;
 }
 
-.play-btn:before {
+.play-btn::before {
   content: '';
   position: absolute;
   top: 0;
@@ -460,16 +653,16 @@ form button:active {
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transition: left 0.5s;
+  transition: left 0.6s ease;
 }
 
-.play-btn:hover:before {
+.play-btn:hover::before {
   left: 100%;
 }
 
 .play-btn:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
 }
 
 .no-games {
@@ -480,6 +673,12 @@ form button:active {
   background: rgba(102, 126, 234, 0.05);
   border-radius: 20px;
   border: 2px dashed rgba(102, 126, 234, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
 }
 
 .back-link {
@@ -497,13 +696,24 @@ form button:active {
   border-radius: 25px;
   margin-bottom: 30px;
   box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-  transition: all 0.3s ease;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   border: 2px solid transparent;
   position: relative;
   overflow: hidden;
+  opacity: 0;
+  animation: activitySlideIn 0.8s ease forwards;
 }
 
-.activity-card:before {
+.activity-card:nth-child(1) { animation-delay: 0.3s; }
+.activity-card:nth-child(2) { animation-delay: 0.6s; }
+.activity-card:nth-child(3) { animation-delay: 0.9s; }
+
+@keyframes activitySlideIn {
+  from { opacity: 0; transform: translateX(-50px) rotateY(-10deg); }
+  to { opacity: 1; transform: translateX(0) rotateY(0deg); }
+}
+
+.activity-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -512,17 +722,17 @@ form button:active {
   height: 3px;
   background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s ease;
 }
 
-.activity-card:hover:before {
+.activity-card:hover::before {
   opacity: 1;
 }
 
 .activity-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
-  border-color: rgba(102, 126, 234, 0.2);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  border-color: rgba(102, 126, 234, 0.3);
 }
 
 .activity-card h3 {
@@ -537,11 +747,11 @@ form button:active {
   border-radius: 18px;
   margin-top: 15px;
   box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease;
 }
 
 .activity-card:hover iframe {
-  transform: scale(1.02);
+  transform: scale(1.02) rotateZ(1deg);
 }
 
 .activity-card p {
@@ -553,13 +763,42 @@ form button:active {
   border-radius: 15px;
   border-left: 4px solid #667eea;
   line-height: 1.6;
+  position: relative;
+}
+
+.activity-card p::before {
+  content: '💭';
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 1.2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 hr {
   margin: 40px 0;
   border: none;
-  height: 1px;
+  height: 2px;
   background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent);
+  position: relative;
+}
+
+hr::before {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  transform: translateX(-50%);
+  background: white;
+  color: #667eea;
+  padding: 0 10px;
+  font-size: 1.2rem;
+  animation: sparkle 2s ease-in-out infinite;
 }
 
 @media (max-width: 768px) {
@@ -587,4 +826,19 @@ hr {
     width: 100%;
     max-width: 350px;
   }
+  
+  .floating-orb {
+    display: none;
+  }
+}
+
+/* Add floating orbs to body */
+.floating-orbs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
 }
