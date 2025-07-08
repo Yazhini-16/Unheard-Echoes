@@ -2,6 +2,16 @@
     {
         "text": "i feel sad",
         "mood": "Sad",
+        "quote": "There are two ways of seeing: with the body and with the soul. The body's sight can sometimes forget, but the soul remembers forever. \u2014 Alexandre Dumas",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "057625e6-6906-47c8-8b3e-0281ae33b721"
+    },
+    {
+        "text": "i feel sad",
+        "mood": "Sad",
         "quote": "An ounce of performance is worth pounds of promises. \u2014 Mae West",
         "media": {
             "spotify": "https://open.spotify.com/search/sadness%20music",
