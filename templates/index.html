@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -32,7 +33,7 @@
           <div class="post">
             <div class="mood">🧠 Mood: {{ post.mood }}</div>
             <p class="entry">📝 {{ post.text }}</p>
-            <div class="quote-box">“{{ post.quote }}”</div>
+            <div class="quote-box">"{{ post.quote }}"</div>
 
             {% if post.media and (post.media.spotify or post.media.youtube) %}
               <div class="media-suggestions">
@@ -48,8 +49,8 @@
                     <a href="{{ post.media.youtube }}" target="_blank">Watch on YouTube →</a>
                   </div>
                 {% endif %}
-
-                {% endif %}
+              </div>
+            {% endif %}
 
             <div class="games-section">
               <div class="games-section-content">
@@ -58,16 +59,6 @@
                 <a href="/games" class="games-link-btn">Enter Peaceful Realm →</a>
               </div>
             </div>
-          </div>
-        {% else %}
-          <p style="color: gray;">No reflections yet. Share your first thought above.</p>
-        {% endif %}
-      </div>
-    </div>
-  </body>
-</html>
-              </div>
-            {% endif %}
           </div>
         {% else %}
           <p style="color: gray;">No reflections yet. Share your first thought above.</p>
