@@ -1,56 +1,101 @@
-@app.route('/games')
-def games():
-    posts = load_posts()
-    latest_post = posts[0] if posts else None
-    mood = latest_post['mood'] if latest_post else "Numb"
 
-    # Mood-based game lists (10 games each — update the links later)
-    mood_game_map = {
-        "Sad": [
-            {"title": "Hungry ocean", "desc": "Eat your fish, peacefully.", "img": "/static/images/pond.jpg", "link": "https://www.crazygames.com/game/hungry-ocean-eat-feed-and-grow-fish"},
-            {"title": "Rainy Relax", "desc": "Watch calming rain fall and sounds", "img": "/static/images/puzzle.jpg", "link": "https://pluvior.com/"},
-            
-        ],
-        "Angry": [
-            {"title": "Smash Cubes", "desc": "Break things virtually in a satisfying way.", "img": "/static/images/walk.jpg", "link": "#"},
-            {"title": "Target Pop", "desc": "Fast-paced popping game to release frustration.", "img": "/static/images/puzzle.jpg", "link": "#"},
-            
-        ],
-        "Anxious": [
-            {"title": "Breath Bubble", "desc": "Match your breath with this soothing app.", "img": "/static/images/ocean.jpg", "link": "#"},
-            {"title": "Zen Stack", "desc": "Stack tiles and breathe easy.", "img": "/static/images/walk.jpg", "link": "#"},
-            
-        ],
-        "Lonely": [
-            {"title": "Virtual Campfire", "desc": "Sit around a cozy fire with ambient sounds.", "img": "/static/images/breathe.jpg", "link": "#"},
-            
-        ],
-        "Hopeful": [
-            {"title": "Dream Journey", "desc": "Embark on a beautiful dreamy ride.", "img": "/static/images/walk.jpg", "link": "#"},
-            
-        ],
-        "Heavy": [
-            {"title": "Ocean Breather", "desc": "Follow waves and regulate your breath.", "img": "/static/images/ocean.jpg", "link": "#"},
-            
-        ],
-        "Numb": [
-            {"title": "Color Ripple", "desc": "Watch ripples form with every click.", "img": "/static/images/pond.jpg", "link": "#"},
-            
-        ],
-        "Joyful": [
-            {"title": "Happy Hop", "desc": "Jump with joy in this cute arcade.", "img": "/static/images/puzzle.jpg", "link": "#"},
-            
-        ],
-        "Motivated": [
-            {"title": "Build Empire", "desc": "Start with nothing, build your legacy.", "img": "/static/images/pond.jpg", "link": "#"},
-            
-        ],
-        "Confused": [
-            {"title": "Mind Maze", "desc": "Solve creative puzzles to clear your mind.", "img": "/static/images/walk.jpg", "link": "#"},
-            
-        ],
+{
+  "Sad": [
+    {
+      "title": "Hungry Ocean",
+      "desc": "Eat your fish, peacefully.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.crazygames.com/game/hungry-ocean-eat-feed-and-grow-fish"
+    },
+    {
+      "title": "Rainy Relax",
+      "desc": "Watch calming rain fall and sounds",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://pluvior.com/"
     }
-
-    selected_games = mood_game_map.get(mood, [])
-
-    return render_template('games.html', games=selected_games, mood=mood)
+  ],
+  "Heavy": [
+    {
+      "title": "Ocean Breather",
+      "desc": "Follow waves and regulate your breath.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://www.calm.com/breathe"
+    },
+    {
+      "title": "Peaceful Garden",
+      "desc": "Tend to a virtual garden mindfully.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.viridi-game.com/"
+    }
+  ],
+  "Numb": [
+    {
+      "title": "Color Ripple",
+      "desc": "Watch ripples form with every click.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://procreate.art/ripples"
+    },
+    {
+      "title": "Zen Dots",
+      "desc": "Connect dots in a meditative way.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://playdots.com/"
+    }
+  ],
+  "Hopeful": [
+    {
+      "title": "Dream Journey",
+      "desc": "Embark on a beautiful dreamy ride.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.gris-game.com/"
+    },
+    {
+      "title": "Sky Islands",
+      "desc": "Explore floating islands of wonder.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://www.journey-game.com/"
+    }
+  ],
+  "Angry": [
+    {
+      "title": "Smash Cubes",
+      "desc": "Break things virtually in a satisfying way.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/smash-hit"
+    },
+    {
+      "title": "Target Pop",
+      "desc": "Fast-paced popping game to release frustration.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.addictinggames.com/action-games/bubble-shooter"
+    }
+  ],
+  "Anxious": [
+    {
+      "title": "Breath Bubble",
+      "desc": "Match your breath with this soothing app.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://breathe.com/"
+    },
+    {
+      "title": "Zen Stack",
+      "desc": "Stack tiles and breathe easy.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.tetris.com/"
+    }
+  ],
+  "Tired": [
+    {
+      "title": "Sleepy Sounds",
+      "desc": "Relax with ambient nature sounds.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.noisli.com/"
+    },
+    {
+      "title": "Cloud Watch",
+      "desc": "Watch clouds drift by peacefully.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://www.calm.com/meditate"
+    }
+  ]
+}
