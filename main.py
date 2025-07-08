@@ -183,7 +183,18 @@ def games():
     latest_post = posts[0] if posts else None
     mood = latest_post['mood'] if latest_post else "Numb"
 
-    selected_games = MOOD_BASED_GAMES.get(mood, [])
+    # Load games from JSON file
+    try:
+        with open('games_by_mood.json', 'r') as f:
+            mood_games_data = json.load(f)
+        selected_games = mood_games_data.get(mood, [])
+    except FileNotFoundError:
+        print("❌ games_by_mood.json not found")
+        selected_games = []
+    except json.JSONDecodeError:
+        print("❌ Error reading games_by_mood.json")
+        selected_games = []
+
     return render_template("games.html", mood=mood, games=selected_games)
 
 
