@@ -156,7 +156,7 @@
     {
       "title": "Chat Room Adventure",
       "desc": "Join a text-based adventure with other players around the world.",
-      "img": "/static/images/ocean.jpg,
+      "img": "/static/images/ocean.jpg",
       "url": "https://www.rpgmaker.net/games/6959/"
     }
   ],
