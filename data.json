@@ -1,5 +1,15 @@
 [
     {
+        "text": "very very angry",
+        "mood": "Angry",
+        "quote": "If you're really truthful with yourself, it's a wonderful guidance.   \u2014 Charlie Chaplin",
+        "media": {
+            "spotify": "https://open.spotify.com/search/angry%20music",
+            "youtube": "https://www.youtube.com/results?search_query=angry+songs"
+        },
+        "user_id": "43ca1eff-675e-46f0-b574-be3410e1933b"
+    },
+    {
         "text": "i feel totally angry and but however deepdown sad",
         "mood": "Sad",
         "quote": "The pessimist sees difficulty in every opportunity. The optimist sees opportunity in every difficulty. \u2014 Winston Churchill",
