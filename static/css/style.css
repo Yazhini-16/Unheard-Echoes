@@ -438,6 +438,30 @@ form button:hover {
   border: 2px dashed rgba(102, 126, 234, 0.2);
 }
 
+.mood-indicator {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  padding: 25px;
+  border-radius: 20px;
+  margin: 30px 0;
+  text-align: center;
+  border: 2px solid rgba(102, 126, 234, 0.2);
+}
+
+.mood-indicator p {
+  margin: 8px 0;
+  color: #555;
+}
+
+.mood-indicator strong {
+  color: #667eea;
+  font-weight: 700;
+}
+
+.mood-indicator em {
+  color: #666;
+  font-style: italic;
+}
+
 .back-link {
   text-align: center;
   margin-top: 50px;

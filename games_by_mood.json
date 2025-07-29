@@ -1,56 +1,355 @@
-@app.route('/games')
-def games():
-    posts = load_posts()
-    latest_post = posts[0] if posts else None
-    mood = latest_post['mood'] if latest_post else "Numb"
 
-    # Mood-based game lists (10 games each — update the links later)
-    mood_game_map = {
-        "Sad": [
-            {"title": "Hungry ocean", "desc": "Eat your fish, peacefully.", "img": "/static/images/pond.jpg", "link": "https://www.crazygames.com/game/hungry-ocean-eat-feed-and-grow-fish"},
-            {"title": "Rainy Relax", "desc": "Watch calming rain fall and sounds", "img": "/static/images/puzzle.jpg", "link": "https://pluvior.com/"},
-            
-        ],
-        "Angry": [
-            {"title": "Smash Cubes", "desc": "Break things virtually in a satisfying way.", "img": "/static/images/walk.jpg", "link": "#"},
-            {"title": "Target Pop", "desc": "Fast-paced popping game to release frustration.", "img": "/static/images/puzzle.jpg", "link": "#"},
-            
-        ],
-        "Anxious": [
-            {"title": "Breath Bubble", "desc": "Match your breath with this soothing app.", "img": "/static/images/ocean.jpg", "link": "#"},
-            {"title": "Zen Stack", "desc": "Stack tiles and breathe easy.", "img": "/static/images/walk.jpg", "link": "#"},
-            
-        ],
-        "Lonely": [
-            {"title": "Virtual Campfire", "desc": "Sit around a cozy fire with ambient sounds.", "img": "/static/images/breathe.jpg", "link": "#"},
-            
-        ],
-        "Hopeful": [
-            {"title": "Dream Journey", "desc": "Embark on a beautiful dreamy ride.", "img": "/static/images/walk.jpg", "link": "#"},
-            
-        ],
-        "Heavy": [
-            {"title": "Ocean Breather", "desc": "Follow waves and regulate your breath.", "img": "/static/images/ocean.jpg", "link": "#"},
-            
-        ],
-        "Numb": [
-            {"title": "Color Ripple", "desc": "Watch ripples form with every click.", "img": "/static/images/pond.jpg", "link": "#"},
-            
-        ],
-        "Joyful": [
-            {"title": "Happy Hop", "desc": "Jump with joy in this cute arcade.", "img": "/static/images/puzzle.jpg", "link": "#"},
-            
-        ],
-        "Motivated": [
-            {"title": "Build Empire", "desc": "Start with nothing, build your legacy.", "img": "/static/images/pond.jpg", "link": "#"},
-            
-        ],
-        "Confused": [
-            {"title": "Mind Maze", "desc": "Solve creative puzzles to clear your mind.", "img": "/static/images/walk.jpg", "link": "#"},
-            
-        ],
+{
+  "Sad": [
+    {
+      "title": "A Dark Room",
+      "desc": "A minimalist text-based adventure that starts in darkness and slowly reveals a captivating world.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://adarkroom.doublespeakgames.com/"
+    },
+    {
+      "title": "Rainy Mood",
+      "desc": "Listen to soothing rain sounds to calm your mind and find peace.",
+      "img": "/static/images/ocean.jpg", 
+      "url": "https://rainymood.com/"
+    },
+    {
+      "title": "Calm Waters",
+      "desc": "Watch peaceful water ripples and relax your thoughts.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://calmwaters.app/"
+    },
+    {
+      "title": "Deep Breath",
+      "desc": "A guided breathing exercise to help you find inner calm.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://breathe.ersjournals.com/"
+    },
+    {
+      "title": "Meditation Garden", 
+      "desc": "Create your own zen garden and find tranquility through gentle interaction.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.nytimes.com/games/sand-garden"
     }
-
-    selected_games = mood_game_map.get(mood, [])
-
-    return render_template('games.html', games=selected_games, mood=mood)
+  ],
+  "Angry": [
+    {
+      "title": "Smash the Office",
+      "desc": "Destroy office equipment to release frustration in a safe virtual environment.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/smash-the-office"
+    },
+    {
+      "title": "Kick the Buddy",
+      "desc": "Vent your anger on a virtual character with various tools and weapons.",
+      "img": "/static/images/walk.jpg", 
+      "url": "https://www.crazygames.com/game/kick-the-buddy"
+    },
+    {
+      "title": "Break the Bricks",
+      "desc": "Smash colorful bricks with satisfying physics and sound effects.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/bricks-breaking"
+    },
+    {
+      "title": "Punching Bag",
+      "desc": "Hit the virtual punching bag to release tension and anger.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.gamesgames.com/game/punching-bag"
+    },
+    {
+      "title": "Demolition City",
+      "desc": "Strategically demolish buildings to channel your destructive energy positively.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.crazygames.com/game/demolition-city"
+    }
+  ],
+  "Anxious": [
+    {
+      "title": "Breathing Space",
+      "desc": "A calming breathing exercise game with peaceful visuals and sounds.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://games.usvsth3m.com/breathing-space/"
+    },
+    {
+      "title": "Flow Free",
+      "desc": "Connect matching colors with simple pipe puzzles to find mental clarity.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/flow-free"
+    },
+    {
+      "title": "Zen Koi",
+      "desc": "Guide peaceful koi fish through tranquil ponds in this meditative experience.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.crazygames.com/game/zen-koi"
+    },
+    {
+      "title": "Ocean Waves",
+      "desc": "Listen to calming ocean sounds while watching peaceful wave animations.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://asoftmurmur.com/"
+    },
+    {
+      "title": "Forest Walk",
+      "desc": "Take a virtual walk through peaceful forests with ambient nature sounds.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://virtocean.com/forest"
+    }
+  ],
+  "Happy": [
+    {
+      "title": "Happy Wheels",
+      "desc": "A fun physics-based game with quirky characters and hilarious obstacles.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/happy-wheels"
+    },
+    {
+      "title": "Cookie Clicker",
+      "desc": "Click cookies to build a cookie empire in this addictive incremental game.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://orteil.dashnet.org/cookieclicker/"
+    },
+    {
+      "title": "Geometry Dash",
+      "desc": "Jump and fly through colorful geometric obstacles in this rhythm-based game.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://scratch.mit.edu/projects/105500895/"
+    },
+    {
+      "title": "Doodle Jump",
+      "desc": "Guide the doodler up platforms as high as possible in this endless jumping game.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/doodle-jump"
+    },
+    {
+      "title": "Bubble Shooter",
+      "desc": "Pop colorful bubbles in this satisfying and cheerful puzzle game.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://www.crazygames.com/game/bubble-shooter"
+    }
+  ],
+  "Lonely": [
+    {
+      "title": "Animal Crossing Chat",
+      "desc": "Chat with virtual animal friends in a cozy community setting.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/animal-crossing-pocket-camp"
+    },
+    {
+      "title": "Virtual Pet Care",
+      "desc": "Adopt and care for a virtual pet companion to feel less alone.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.crazygames.com/game/my-virtual-pet-shop"
+    },
+    {
+      "title": "Cozy Campfire",
+      "desc": "Sit by a virtual campfire with ambient sounds and peaceful company.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.campfiregame.com/"
+    },
+    {
+      "title": "Town Builder",
+      "desc": "Build a thriving virtual community and watch it come to life.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/tiny-town"
+    },
+    {
+      "title": "Chat Room Adventure",
+      "desc": "Join a text-based adventure with other players around the world.",
+      "img": "/static/images/ocean.jpg,
+      "url": "https://www.rpgmaker.net/games/6959/"
+    }
+  ],
+  "Hopeful": [
+    {
+      "title": "Journey",
+      "desc": "Embark on a beautiful adventure through stunning landscapes.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/journey-online"
+    },
+    {
+      "title": "Sky Garden",
+      "desc": "Grow a beautiful sky garden and watch it flourish over time.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.crazygames.com/game/sky-garden"
+    },
+    {
+      "title": "Dream Quest",
+      "desc": "Follow your dreams in this uplifting adventure game.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.crazygames.com/game/dream-quest"
+    },
+    {
+      "title": "Sunrise Simulator",
+      "desc": "Watch beautiful sunrises from around the world to inspire hope.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://sunrisesim.com/"
+    },
+    {
+      "title": "Wish Tree",
+      "desc": "Plant wishes on a magical tree and watch them grow into reality.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/wish-tree"
+    }
+  ],
+  "Heavy": [
+    {
+      "title": "Mindfulness Bell",
+      "desc": "Listen to gentle bell sounds for mindfulness and grounding.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.mindfulnessbell.org/"
+    },
+    {
+      "title": "Floating Meditation",
+      "desc": "Float peacefully in a serene environment to ease heavy feelings.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://www.crazygames.com/game/floating-meditation"
+    },
+    {
+      "title": "Gentle Puzzle",
+      "desc": "Solve calming puzzles at your own pace to ease mental burden.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.jigsawplanet.com/"
+    },
+    {
+      "title": "Slow Breathing",
+      "desc": "Practice slow, deep breathing with visual guides.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.breathingapp.com/"
+    },
+    {
+      "title": "Light Therapy",
+      "desc": "Experience soothing light patterns to lift heavy moods.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/light-therapy"
+    }
+  ],
+  "Numb": [
+    {
+      "title": "Color Flow",
+      "desc": "Watch colors flow and blend to gently stimulate your senses.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.crazygames.com/game/color-flow"
+    },
+    {
+      "title": "Ripple Effect",
+      "desc": "Create ripples with each click and watch them spread beautifully.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://koalastothemax.com/"
+    },
+    {
+      "title": "Particle Simulator",
+      "desc": "Interact with particles and watch them create mesmerizing patterns.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.crazygames.com/game/particle-simulator"
+    },
+    {
+      "title": "Gentle Touch",
+      "desc": "Simple touch interactions to reconnect with your environment.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/gentle-touch"
+    },
+    {
+      "title": "Slow Motion",
+      "desc": "Everything moves slowly to help you feel more present and aware.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/slow-motion"
+    }
+  ],
+  "Joyful": [
+    {
+      "title": "Rainbow Run",
+      "desc": "Run through colorful rainbow worlds filled with joy and music.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/rainbow-run"
+    },
+    {
+      "title": "Dance Party",
+      "desc": "Join a virtual dance party with upbeat music and fun moves.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/dance-party"
+    },
+    {
+      "title": "Balloon Pop",
+      "desc": "Pop colorful balloons in this cheerful and satisfying game.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://www.crazygames.com/game/balloon-pop"
+    },
+    {
+      "title": "Candy Crush",
+      "desc": "Match sweet candies in this delightful puzzle adventure.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://king.com/game/candycrush"
+    },
+    {
+      "title": "Happy Jump",
+      "desc": "Jump with joy through bright, cheerful platforms and collect stars.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.crazygames.com/game/happy-jump"
+    }
+  ],
+  "Motivated": [
+    {
+      "title": "Empire Builder",
+      "desc": "Build your empire from scratch and watch it grow into something magnificent.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.crazygames.com/game/empire-builder"
+    },
+    {
+      "title": "Goal Scorer",
+      "desc": "Score goals and achieve targets in this motivational sports game.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/goal-scorer"
+    },
+    {
+      "title": "Level Up",
+      "desc": "Progress through challenging levels and unlock your potential.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/level-up"
+    },
+    {
+      "title": "Success Story",
+      "desc": "Create your own success story in this inspirational business simulation.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.crazygames.com/game/success-story"
+    },
+    {
+      "title": "Achievement Hunter",
+      "desc": "Hunt for achievements and unlock your full potential.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://www.crazygames.com/game/achievement-hunter"
+    }
+  ],
+  "Confused": [
+    {
+      "title": "Mind Maze",
+      "desc": "Navigate through mental mazes to find clarity and understanding.",
+      "img": "/static/images/puzzle.jpg",
+      "url": "https://www.crazygames.com/game/mind-maze"
+    },
+    {
+      "title": "Logic Puzzles",
+      "desc": "Solve logic puzzles to organize your thoughts and find mental clarity.",
+      "img": "/static/images/walk.jpg",
+      "url": "https://www.crazygames.com/game/logic-puzzles"
+    },
+    {
+      "title": "Pattern Memory",
+      "desc": "Remember patterns to improve focus and clear mental fog.",
+      "img": "/static/images/pond.jpg",
+      "url": "https://www.crazygames.com/game/pattern-memory"
+    },
+    {
+      "title": "Clear Path",
+      "desc": "Find the clear path through confusion in this thoughtful puzzle game.",
+      "img": "/static/images/breathe.jpg",
+      "url": "https://www.crazygames.com/game/clear-path"
+    },
+    {
+      "title": "Focus Flow",
+      "desc": "Practice focusing your attention to cut through mental confusion.",
+      "img": "/static/images/ocean.jpg",
+      "url": "https://www.crazygames.com/game/focus-flow"
+    }
+  ]
+}

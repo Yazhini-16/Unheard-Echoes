@@ -256,6 +256,7 @@ def games():
         with open('games_by_mood.json', 'r') as f:
             mood_games_data = json.load(f)
         selected_games = mood_games_data.get(mood, [])
+        print(f"✅ Loaded {len(selected_games)} games for mood: {mood}")
     except FileNotFoundError:
         print("❌ games_by_mood.json not found")
         selected_games = []
