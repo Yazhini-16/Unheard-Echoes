@@ -2,6 +2,36 @@
     {
         "text": "sad",
         "mood": "Sad",
+        "quote": "Action may not always bring happiness, but there is no happiness without action. \u2014 William James",
+        "media": {
+            "spotify": "https://open.spotify.com/search/rainy%20day%20vibes",
+            "youtube": "https://www.youtube.com/results?search_query=sad+indie+music"
+        },
+        "user_id": "d1de1d16-3bdc-46dd-8e71-6e16e55bce42"
+    },
+    {
+        "text": "sad",
+        "mood": "Sad",
+        "quote": "Behind every cloud is another cloud. \u2014 Judy Garland",
+        "media": {
+            "spotify": "https://open.spotify.com/search/rainy%20day%20vibes",
+            "youtube": "https://www.youtube.com/results?search_query=sad+indie+music"
+        },
+        "user_id": "d1de1d16-3bdc-46dd-8e71-6e16e55bce42"
+    },
+    {
+        "text": "sad",
+        "mood": "Sad",
+        "quote": "Success is often achieved by those who don't know that failure is inevitable. \u2014 Coco Chanel",
+        "media": {
+            "spotify": "https://open.spotify.com/search/breakup%20music",
+            "youtube": "https://www.youtube.com/results?search_query=depressing+music+playlist"
+        },
+        "user_id": "d1de1d16-3bdc-46dd-8e71-6e16e55bce42"
+    },
+    {
+        "text": "sad",
+        "mood": "Sad",
         "quote": "Even if you're sure you can win, be careful that you can live with what you lose. \u2014 Gary Keller",
         "media": {
             "spotify": "https://open.spotify.com/search/heartbreak%20playlist",
