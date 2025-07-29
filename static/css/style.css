@@ -577,3 +577,42 @@ hr::before {
   pointer-events: none;
   z-index: -1;
 }
+
+/* Reusable hover animation */
+.hover-animate {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-animate:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.15);
+}
+.post {
+  /* existing styles... */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.post:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.15);
+}
+.game-card,
+.media-card,
+
+.game-card:hover,
+.media-card:hover,
+
+.play-btn,
+.games-link-btn {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.play-btn:hover,
+.games-link-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.3);
+}
+
+
+
+
+
+

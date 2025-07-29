@@ -1,5 +1,45 @@
 [
     {
+        "text": "sad",
+        "mood": "Sad",
+        "quote": "The joy of life comes from our encounters with new experiences. \u2014 Christopher McCandless",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "631e26c6-1915-4d21-9cf1-77921189318b"
+    },
+    {
+        "text": "sad",
+        "mood": "Sad",
+        "quote": "Life is not just the passing of time. Life is the collection of experiences and their intensity. \u2014 Jim Rohn",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "fbc9c818-4d3d-4537-bc01-01677060cc6b"
+    },
+    {
+        "text": "i feel very deprived of everything. the world is so cruel. I had so many incidents happening to me lately\r\n",
+        "mood": "Numb",
+        "quote": "The enemy is a very good teacher. \u2014 Dalai Lama",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "fbc9c818-4d3d-4537-bc01-01677060cc6b"
+    },
+    {
+        "text": "i feel pathetic",
+        "mood": "Sad",
+        "quote": "You can suffer the pain of change or suffer remaining the way you are. \u2014 Joyce Meyer",
+        "media": {
+            "spotify": "https://open.spotify.com/search/sadness%20music",
+            "youtube": "https://www.youtube.com/results?search_query=sadness+music+playlist"
+        },
+        "user_id": "fbc9c818-4d3d-4537-bc01-01677060cc6b"
+    },
+    {
         "text": "i feel sad",
         "mood": "Sad",
         "quote": "Anything becomes interesting if you look at it long enough.. \u2014 Gustave Flaubert",
