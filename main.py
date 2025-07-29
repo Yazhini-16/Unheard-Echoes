@@ -78,17 +78,23 @@ def analyze_mood(text):
         if any(word in text for word in keywords):
             return mood.capitalize()
 
-    # Fallback to polarity-based classification
+    # Fallback to polarity-based classification with some variety
+    mood_variations = {
+        "positive": ["Happy", "Hopeful", "Content", "Optimistic"],
+        "neutral": ["Numb", "Contemplative", "Reflective", "Pensive"],
+        "negative": ["Sad", "Melancholy", "Heavy", "Downcast"]
+    }
+
     if polarity >= 0.5:
-        return "Happy"
+        return random.choice(mood_variations["positive"])
     elif 0.2 <= polarity < 0.5:
-        return "Hopeful"
+        return random.choice(mood_variations["positive"][:2])  # Happy or Hopeful
     elif -0.2 <= polarity < 0.2:
-        return "Numb"
+        return random.choice(mood_variations["neutral"])
     elif -0.5 < polarity < -0.2:
         return "Anxious"
     else:
-        return "Sad"
+        return random.choice(mood_variations["negative"])
 
 
 def get_comfort_quote(mood):
@@ -132,8 +138,61 @@ def get_media_links_from_ai(user_message):
                                  reverse=True)[0]['label']
             print("🧠 Emotion Label:", top_emotion)
 
-            spotify = f"https://open.spotify.com/search/{top_emotion}%20music"
-            youtube = f"https://www.youtube.com/results?search_query={top_emotion}+music+playlist"
+            # Define varied playlist suggestions for each emotion
+            playlist_variations = {
+                "sadness": [
+                    {"spotify": "sad songs", "youtube": "melancholic music"},
+                    {"spotify": "heartbreak playlist", "youtube": "emotional ballads"},
+                    {"spotify": "rainy day vibes", "youtube": "sad indie music"},
+                    {"spotify": "crying songs", "youtube": "slow sad songs"},
+                    {"spotify": "breakup music", "youtube": "depressing music playlist"}
+                ],
+                "joy": [
+                    {"spotify": "happy hits", "youtube": "upbeat music"},
+                    {"spotify": "feel good songs", "youtube": "cheerful playlist"},
+                    {"spotify": "uplifting music", "youtube": "positive vibes"},
+                    {"spotify": "celebration playlist", "youtube": "joyful songs"},
+                    {"spotify": "energetic music", "youtube": "happy dance music"}
+                ],
+                "anger": [
+                    {"spotify": "rock music", "youtube": "angry music"},
+                    {"spotify": "metal playlist", "youtube": "aggressive songs"},
+                    {"spotify": "punk rock", "youtube": "hard rock music"},
+                    {"spotify": "intense music", "youtube": "rage playlist"},
+                    {"spotify": "heavy music", "youtube": "fury songs"}
+                ],
+                "fear": [
+                    {"spotify": "calming music", "youtube": "anxiety relief music"},
+                    {"spotify": "peaceful songs", "youtube": "relaxing playlist"},
+                    {"spotify": "meditation music", "youtube": "soothing sounds"},
+                    {"spotify": "ambient music", "youtube": "calm instrumental"},
+                    {"spotify": "zen playlist", "youtube": "stress relief music"}
+                ],
+                "surprise": [
+                    {"spotify": "unexpected hits", "youtube": "surprising music"},
+                    {"spotify": "eclectic playlist", "youtube": "unique songs"},
+                    {"spotify": "random favorites", "youtube": "diverse music"},
+                    {"spotify": "genre mix", "youtube": "unexpected gems"},
+                    {"spotify": "discovery playlist", "youtube": "surprising artists"}
+                ],
+                "disgust": [
+                    {"spotify": "cleansing music", "youtube": "purifying sounds"},
+                    {"spotify": "fresh playlist", "youtube": "clean vibes"},
+                    {"spotify": "renewal songs", "youtube": "refreshing music"},
+                    {"spotify": "uplifting tracks", "youtube": "positive energy"},
+                    {"spotify": "inspiring music", "youtube": "motivational playlist"}
+                ]
+            }
+
+            # Get random variation for the detected emotion
+            variations = playlist_variations.get(top_emotion.lower(), [
+                {"spotify": f"{top_emotion} music", "youtube": f"{top_emotion} playlist"}
+            ])
+            
+            chosen_variation = random.choice(variations)
+            
+            spotify = f"https://open.spotify.com/search/{chosen_variation['spotify'].replace(' ', '%20')}"
+            youtube = f"https://www.youtube.com/results?search_query={chosen_variation['youtube'].replace(' ', '+')}"
 
             return {"spotify": spotify, "youtube": youtube}
 
@@ -141,7 +200,20 @@ def get_media_links_from_ai(user_message):
     except Exception as e:
         print("❌ Error in media keyword generation:", e)
 
-    return {"spotify": "", "youtube": ""}
+    # Fallback with random generic suggestions
+    fallback_variations = [
+        {"spotify": "chill music", "youtube": "relaxing playlist"},
+        {"spotify": "indie music", "youtube": "alternative songs"},
+        {"spotify": "ambient sounds", "youtube": "peaceful music"},
+        {"spotify": "lo-fi beats", "youtube": "study music"},
+        {"spotify": "acoustic songs", "youtube": "gentle music"}
+    ]
+    
+    chosen_fallback = random.choice(fallback_variations)
+    spotify = f"https://open.spotify.com/search/{chosen_fallback['spotify'].replace(' ', '%20')}"
+    youtube = f"https://www.youtube.com/results?search_query={chosen_fallback['youtube'].replace(' ', '+')}"
+    
+    return {"spotify": spotify, "youtube": youtube}
 
 
 @app.route('/', methods=['GET', 'POST'])
