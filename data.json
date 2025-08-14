@@ -1,5 +1,15 @@
 [
     {
+        "text": "angry",
+        "mood": "Angry",
+        "quote": "The man who removes a mountain begins by carrying away small stones. \u2014 William Faulkner",
+        "media": {
+            "spotify": "https://open.spotify.com/search/angry%20music",
+            "youtube": "https://www.youtube.com/results?search_query=angry+songs"
+        },
+        "user_id": "0754676b-4ed9-4050-bb09-cc25e5ccc650"
+    },
+    {
         "text": "very very angry",
         "mood": "Angry",
         "quote": "If you're really truthful with yourself, it's a wonderful guidance.   \u2014 Charlie Chaplin",
