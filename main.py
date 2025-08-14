@@ -126,7 +126,28 @@ def get_varied_playlist_for_mood(mood, language="english"):
         "angry": {"english": [{"spotify": "angry music", "youtube": "angry songs"}]},
         "anxious": {"english": [{"spotify": "calming music", "youtube": "anxiety relief"}]},
         "romantic": {"english": [{"spotify": "love songs", "youtube": "romantic music"}]},
-        "calm": {"english": [{"spotify": "peaceful music", "youtube": "calm sounds"}]}
+        "calm": {"english": [{"spotify": "peaceful music", "youtube": "calm sounds"}]},
+        "sad": {"english": [
+            {"spotify": "sadness music", "youtube": "sadness music playlist"},
+            {"spotify": "rainy day vibes", "youtube": "sad indie music"},
+            {"spotify": "breakup music", "youtube": "depressing music playlist"},
+            {"spotify": "heartbreak playlist", "youtube": "emotional ballads"},
+            {"spotify": "crying songs", "youtube": "slow sad songs"}
+        ]},
+        "happy": {"english": [
+            {"spotify": "joy music", "youtube": "joy music playlist"},
+            {"spotify": "upbeat music", "youtube": "happy songs"},
+            {"spotify": "feel good music", "youtube": "uplifting playlist"}
+        ]},
+        "tired": {"english": [{"spotify": "relaxing music", "youtube": "chill music for rest"}]},
+        "stressed": {"english": [{"spotify": "stress relief music", "youtube": "calming music for stress"}]},
+        "lonely": {"english": [{"spotify": "comfort music", "youtube": "songs for loneliness"}]},
+        "grief": {"english": [{"spotify": "healing music", "youtube": "grief support music"}]},
+        "existential": {"english": [{"spotify": "contemplative music", "youtube": "philosophical music"}]},
+        "numb": {"english": [{"spotify": "neutral music", "youtube": "neutral music playlist"}]},
+        "heavy": {"english": [{"spotify": "healing music", "youtube": "music for heavy feelings"}]},
+        "hopeful": {"english": [{"spotify": "hopeful music", "youtube": "inspiring songs"}]},
+        "downcast": {"english": [{"spotify": "melancholy music", "youtube": "melancholy songs"}]}
     }
 
     # Get variations for the mood and language
