@@ -19,28 +19,64 @@
     
     {% if games %}
       <div class="mood-indicator">
-        <p><strong>Current Mood:</strong> {{ mood }}</p>
-        <p><em>Here are 5 games specially selected to help you right now:</em></p>
+        <p><strong>Current Mood:</strong> <span class="mood-badge">{{ mood }}</span></p>
+        <p><em>Here are 5 therapeutic games specially selected to help you right now:</em></p>
       </div>
       
       <div class="games-grid">
         {% for game in games %}
           <div class="game-card hover-animate">
             <div class="game-img-container">
-              <img class="game-img" src="{{ game.img }}" alt="{{ game.title }}" onerror="this.src='/static/images/puzzle.jpg'">
+              {% if game.img %}
+                <img class="game-img" src="{{ game.img }}" alt="{{ game.title }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="game-img-placeholder" style="display: none;">🎮</div>
+              {% else %}
+                <div class="game-img-placeholder">🎮</div>
+              {% endif %}
             </div>
             <div class="game-content">
               <h3 class="game-title">{{ game.title }}</h3>
               <p class="game-desc">{{ game.desc }}</p>
-              <a class="play-btn" href="{{ game.url }}" target="_blank">Play Now →</a>
+              <div class="game-actions">
+                <a class="play-btn" href="{{ game.url }}" target="_blank" rel="noopener noreferrer">
+                  <span class="play-icon">▶</span>
+                  Play Now
+                </a>
+                <div class="game-type">Online • Instant Play</div>
+              </div>
             </div>
           </div>
         {% endfor %}
       </div>
+      
+      <div class="games-footer">
+        <div class="help-text">
+          <h3>🌱 About These Games</h3>
+          <p>Each game has been carefully selected to support your current emotional state. These are all free, online games that require no downloads or sign-ups.</p>
+          <div class="mood-benefits">
+            {% if mood == "Sad" %}
+              <p><strong>For sadness:</strong> These games focus on gentle comfort, ambient experiences, and peaceful activities that don't require high energy.</p>
+            {% elif mood == "Happy" %}
+              <p><strong>For happiness:</strong> These games celebrate your joy with colorful, upbeat experiences that match your positive energy.</p>
+            {% elif mood == "Angry" %}
+              <p><strong>For anger:</strong> These games provide safe outlets for frustration through virtual destruction and satisfying interactions.</p>
+            {% elif mood == "Anxious" %}
+              <p><strong>For anxiety:</strong> These games offer calming, meditative experiences that help ground you and reduce nervous energy.</p>
+            {% else %}
+              <p><strong>For your mood:</strong> These games are designed to support and gently guide you through your current emotional experience.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
     {% else %}
       <div class="no-games">
-        <p>🎲 No games available for your current mood.</p>
-        <p>Try sharing a reflection first to discover your mood!</p>
+        <div class="no-games-icon">🎲</div>
+        <h3>No games available for your current mood</h3>
+        <p>It looks like we haven't loaded games for "{{ mood }}" yet.</p>
+        <p>Try sharing a reflection first to discover your mood, or check back soon!</p>
+        <div class="suggestion-actions">
+          <a href="/" class="back-button">Share a Reflection →</a>
+        </div>
       </div>
     {% endif %}
 

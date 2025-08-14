@@ -276,7 +276,24 @@ def games():
     try:
         with open('games_by_mood.json', 'r') as f:
             mood_games_data = json.load(f)
+        
+        # Try exact match first
         selected_games = mood_games_data.get(mood, [])
+        
+        # If no exact match, try to map similar moods
+        if not selected_games:
+            mood_mappings = {
+                "Melancholy": "Sad",
+                "Content": "Calm", 
+                "Optimistic": "Happy",
+                "Pensive": "Existential",
+                "Reflective": "Existential",
+                "Contemplative": "Existential"
+            }
+            mapped_mood = mood_mappings.get(mood, "Numb")
+            selected_games = mood_games_data.get(mapped_mood, [])
+            print(f"🔄 Mapped {mood} to {mapped_mood}")
+        
         print(f"✅ Loaded {len(selected_games)} games for mood: {mood}")
     except FileNotFoundError:
         print("❌ games_by_mood.json not found")

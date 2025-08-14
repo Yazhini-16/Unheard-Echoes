@@ -428,14 +428,131 @@ form button:hover {
   opacity: 0.9;
 }
 
+.mood-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-block;
+  margin: 0 5px;
+}
+
+.game-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+}
+
+.game-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.play-icon {
+  margin-right: 8px;
+  font-size: 0.9rem;
+}
+
+.game-type {
+  font-size: 0.8rem;
+  color: #888;
+  font-weight: 500;
+  padding: 4px 12px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.games-footer {
+  margin-top: 50px;
+  padding: 30px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border-radius: 25px;
+  border: 2px solid rgba(102, 126, 234, 0.1);
+}
+
+.help-text h3 {
+  color: #667eea;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.help-text p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.mood-benefits {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 15px;
+  border-left: 4px solid #667eea;
+}
+
+.mood-benefits strong {
+  color: #667eea;
+}
+
 .no-games {
   text-align: center;
-  padding: 60px 40px;
-  color: #666;
-  font-style: italic;
-  background: rgba(102, 126, 234, 0.05);
-  border-radius: 20px;
+  padding: 80px 40px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border-radius: 25px;
   border: 2px dashed rgba(102, 126, 234, 0.2);
+}
+
+.no-games-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.no-games h3 {
+  color: #667eea;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.no-games p {
+  color: #666;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.suggestion-actions {
+  margin-top: 30px;
+}
+
+.suggestion-actions .back-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.suggestion-actions .back-button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
 }
 
 .mood-indicator {
