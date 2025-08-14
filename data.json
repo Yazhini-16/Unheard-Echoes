@@ -1,5 +1,15 @@
 [
     {
+        "text": "i had a bad day at college today. i cant say a word about it",
+        "mood": "Downcast",
+        "quote": "If you aim at nothing, you will hit it every time.   \u2014 Zig Ziglar",
+        "media": {
+            "spotify": "https://open.spotify.com/search/rainy%20day%20vibes",
+            "youtube": "https://www.youtube.com/results?search_query=sad+indie+music"
+        },
+        "user_id": "81989e46-4ec2-49ee-adbc-0ba6b36c7c9f"
+    },
+    {
         "text": "angry",
         "mood": "Angry",
         "quote": "The man who removes a mountain begins by carrying away small stones. \u2014 William Faulkner",
