@@ -1,5 +1,15 @@
 [
     {
+        "text": "i feel very sad",
+        "mood": "Sad",
+        "quote": "However difficult life may seem, there is always something you can do and succeed at. \u2014 Stephen Hawking",
+        "media": {
+            "spotify": "https://open.spotify.com/search/heartbreak%20playlist",
+            "youtube": "https://www.youtube.com/results?search_query=emotional+ballads"
+        },
+        "user_id": "a576f030-0d6c-401b-9933-d1b9399e8195"
+    },
+    {
         "text": "i had a bad day at college today. i cant say a word about it",
         "mood": "Downcast",
         "quote": "If you aim at nothing, you will hit it every time.   \u2014 Zig Ziglar",
